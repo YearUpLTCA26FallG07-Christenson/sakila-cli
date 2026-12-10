@@ -37,22 +37,10 @@ public class FilmDAO {
 //        basicDataSource.setPassword("testpass123");
 
 
-        Connection connection = null;
         List<Film> films = null;
-        try{
-
-            connection  = basicDataSource.getConnection();
-
-            PreparedStatement statement = null;
-
-            try{
-
-                statement = connection.prepareStatement(sqlAllFilms);
-
-                ResultSet resultset = null;
-                try{
-
-                    resultset = statement.executeQuery();
+        try(Connection connection  = basicDataSource.getConnection() ){
+            try( PreparedStatement statement =  connection.prepareStatement(sqlAllFilms);){
+                try(ResultSet resultset = statement.executeQuery();){
 
                     films = new ArrayList<>();
 
@@ -69,27 +57,11 @@ public class FilmDAO {
 
                       //  throw new SQLException();
 
-
                     }
-                }
-                finally{
-                    if (resultset != null){
-                        resultset.close();
-                    }
-                }
-
-            }
-            finally {
-                if (statement != null){
-                    statement.close();
                 }
             }
         }
-        finally {
-            if (connection != null){
-                connection.close();
-            }
-        }
+      
         return films;
     }
 }
